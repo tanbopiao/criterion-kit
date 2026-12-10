@@ -1,0 +1,16 @@
+{
+  "$schema": "https://registry.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tanbopiao/criterion-kit",
+  "description": "Criteria-first acceptance verification MCP: build criteria, verify artifacts, distill failures.",
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registry_type": "pypi",
+      "identifier": "criterion-kit",
+      "version": "0.2.0"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/tanbopiao/criterion-kit"
+  }
+}

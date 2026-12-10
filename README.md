@@ -1,0 +1,120 @@
+<!-- mcp-name: io.github.tanbopiao/criterion-kit -->
+
+# criterion-kit
+
+Define acceptance criteria **before** work starts, verify deliverables **mechanically**, and distill every failure into a reusable regression asset.
+
+Three components, now with two integration surfaces (MCP server + REST facade):
+
+| Component | What it does |
+|---|---|
+| `criterion_front` | Task description → executable acceptance-criteria set (criteria DSL) |
+| `acceptance` | Artifact-vs-criteria verification (local file / URL / text) with explainable reports |
+| `rework` | Failure classification + negative-truth distillation, persisted as JSON |
+| `server.mcp_server` | MCP tools: `build_criteria`, `verify_artifact`, `distill_failure` |
+| `server.rest` | REST facade: `POST /v1/verify`, `POST /v1/failures` — real API-key auth, audit log, free quota |
+
+Core principle: only on-disk or fetched artifacts count as done. Verbal claims do not.
+
+## Why
+
+AI agents claim "done" without proof. criterion-kit makes the ruler explicit
+(criteria first), the check mechanical (on-disk evidence only), and every
+failure reusable (negative truths). The REST facade adds what most API
+gateways skip: authentication that actually rejects, and a per-call audit
+trail.
+
+## Quick start
+
+```python
+from criterion_kit import CriterionFront, Acceptance, Artifact
+
+# 1. Set the ruler first
+cs = CriterionFront().build("compute the sum: 2277", output_path="out.txt")
+
+# 2. Verify the deliverable against it
+report = Acceptance().check(cs, Artifact(path="out.txt"))
+print(report.all_passed)      # False until the artifact really checks out
+print(report.to_dict())       # explainable: per-criterion verdicts
+```
+
+## MCP server
+
+```bash
+pip install criterion-kit
+# expose as MCP tools (stdio):
+criterion-kit-mcp
+```
+
+Host config:
+
+```json
+{"mcpServers": {"criterion-kit": {
+  "command": "criterion-kit-mcp"}}}
+```
+
+Tools: `build_criteria(task, output_path)` → criteria JSON;
+`verify_artifact(criteria_json, artifact_path|artifact_text|artifact_url)` →
+verdict report; `distill_failure(...)` → negative truth.
+
+## REST facade
+
+```bash
+export CRITERION_KIT_API_KEYS="sk-your-key-1,sk-your-key-2"
+export CRITERION_KIT_FREE_QUOTA=20          # free verifications per key
+uvicorn criterion_kit.server.rest:app --port 8300
+```
+
+```bash
+curl -X POST localhost:8300/v1/verify \
+  -H "Authorization: Bearer sk-your-key-1" \
+  -H "Content-Type: application/json" \
+  -d '{"task": "compute the sum: 2277", "artifact_text": "sum is 2277"}'
+```
+
+Response carries a provenance envelope: `envelope_id`, `created_at`,
+`payload_sha256`, `quota_remaining`, and the full per-criterion verdict.
+
+### Authentication (real, fail-closed)
+
+- Keys come from the `CRITERION_KIT_API_KEYS` environment variable
+  (comma-separated). **No keys configured → every request is rejected.**
+- Invalid or missing keys get HTTP 401. The raw key value never appears in
+  responses or logs — only a short SHA-256 fingerprint.
+- Every call appends one JSON line to the audit log
+  (`CRITERION_KIT_AUDIT_LOG`, default `./criterion_kit_audit.log`).
+
+### Free quota
+
+Each key gets `CRITERION_KIT_FREE_QUOTA` verifications (default 20) — enough
+to run your first side-by-side comparison: the same task delivered with
+criteria-first discipline vs without. Exhausted quota returns HTTP 402 with
+an upgrade hint; quota size is configurable.
+
+## Install
+
+```bash
+pip install criterion-kit
+```
+
+Requires Python 3.10+. Runtime deps: `mcp`, `fastapi`, `uvicorn`, `pydantic`
+(the core library itself stays dependency-free; server extras are opt-in via
+`pip install criterion-kit[test]` for tests).
+
+## Status
+
+v0.2 adds the MCP server, the REST facade with real auth + audit logging,
+and the free-quota mechanism. Known TODOs:
+
+- LLM-assisted criterion synthesis (behind the same `build()` interface)
+- URL artifact fetching hardening (redirects, size limits, content-type checks)
+- Failure-mode taxonomy expansion beyond the five built-in modes
+- Regression suite runner (currently emits check descriptions, not an executor)
+
+## License
+
+Apache-2.0
+
+## Links
+
+Project home: [huodouai.com](https://huodouai.com)
