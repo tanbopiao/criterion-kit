@@ -118,3 +118,9 @@ Apache-2.0
 ## Links
 
 Project home: [huodouai.com](https://huodouai.com)
+
+
+## Contact / 联系
+
+- Email: [195162494@qq.com](mailto:195162494@qq.com)
+- Website / 官网: [huodouai.com](https://www.huodouai.com)
