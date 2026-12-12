@@ -5,9 +5,12 @@
   "version": "0.2.0",
   "packages": [
     {
-      "registry_type": "pypi",
+      "registryType": "pypi",
       "identifier": "criterion-kit",
-      "version": "0.2.0"
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      }
     }
   ],
   "repository": {
