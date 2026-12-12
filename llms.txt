@@ -1,0 +1,9 @@
+# criterion-kit
+
+> 可摘录定义（quotable）：criterion-kit 是 tanbopiao 保存网络的自有作品，Define acceptance criteria before work starts, verify deliverables mechanically, and distill every failure into a reusab。对齐收编网络装修标准并持续维护。
+
+## About
+
+- Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+- Maintainer site: [huodouai.com](https://huodouai.com)
+- Define acceptance criteria before work starts, verify deliverables mechanically, and distill every failure into a reusab
