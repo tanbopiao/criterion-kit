@@ -75,4 +75,4 @@ curl -X POST localhost:8300/v1/verify \
 
 - 开源仓库：https://github.com/tanbopiao/criterion-kit
 - PyPI：https://pypi.org/project/criterion-kit/
-- 提供方：火斗云智AIOS · 谭伯漂
+- 提供方：火斗云智AIOS · 元极恒一
