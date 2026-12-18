@@ -6,3 +6,12 @@ build/
 .pytest_cache/
 criterion_kit_audit.log
 .nfs*
+
+# --- 敏感文件防提交（2026-12-18 安全收敛）---
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+
