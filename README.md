@@ -17,6 +17,16 @@ Three components, now with two integration surfaces (MCP server + REST facade):
 
 Core principle: only on-disk or fetched artifacts count as done. Verbal claims do not.
 
+## Agent 一键接入
+
+```bash
+pip install criterion-kit
+claude mcp add criterion-kit -- criterion-kit-mcp
+```
+
+- 自装手册：[docs/agent-setup.md](docs/agent-setup.md)
+- 技能卡：[SKILL.md](SKILL.md)
+
 ## Why
 
 AI agents claim "done" without proof. criterion-kit makes the ruler explicit
