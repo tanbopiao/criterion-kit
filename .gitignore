@@ -15,3 +15,5 @@ criterion_kit_audit.log
 *.p12
 *.pfx
 
+examples/rest_example_audit.log
+out.txt
