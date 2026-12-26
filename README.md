@@ -6,6 +6,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.tanbopiao%2Fcriterion--kit-blue)](https://registry.modelcontextprotocol.io/)
+[![MCP server](https://glama.ai/mcp/servers/tanbopiao/criterion-kit/badges/score.svg)](https://glama.ai/mcp/servers/tanbopiao/criterion-kit)
 
 English | [简体中文](README.zh.md)
 
