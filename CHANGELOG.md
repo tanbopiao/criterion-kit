@@ -4,6 +4,19 @@ All notable changes to criterion-kit are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **Embodied examples** (`examples/embodied/`): three software-simulated
+  scenarios -- grasp (displacement threshold, grip-force hard limit, drop
+  evidence), navigation (arrival radius, collision-free rule, time budget)
+  and manipulation (completion degree, process safety, end state). Each runs
+  on plain JSON sensor logs, no robot or simulator required; connect a real
+  robot by swapping the JSON data source.
+- `examples/README.md`: index of runnable examples with a bilingual note on
+  the embodied examples.
+
 ## [0.2.0] - 2026-12-10
 
 ### Added
