@@ -2,6 +2,13 @@
 
 # criterion-kit
 
+[![PyPI](https://img.shields.io/pypi/v/criterion-kit.svg)](https://pypi.org/project/criterion-kit/)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.tanbopiao%2Fcriterion--kit-blue)](https://registry.modelcontextprotocol.io/)
+
+English | [简体中文](README.zh.md)
+
 > 保存网络锚点：[github.com/tanbopiao](https://github.com/tanbopiao)（网络枢纽）· [huodouai.com](https://huodouai.com)（维护者站点）· 对齐收编网络装修标准
 Define acceptance criteria **before** work starts, verify deliverables **mechanically**, and distill every failure into a reusable regression asset.
 
@@ -26,6 +33,7 @@ claude mcp add criterion-kit -- criterion-kit-mcp
 
 - 自装手册：[docs/agent-setup.md](docs/agent-setup.md)
 - 技能卡：[SKILL.md](SKILL.md)
+- Runnable examples: [examples/](examples/) (one MCP call + one REST call)
 
 ## Why
 
